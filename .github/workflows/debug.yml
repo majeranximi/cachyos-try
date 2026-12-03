@@ -4,13 +4,14 @@ on:
     inputs:
       cmd: { description: "Shell run inside the container after boot", required: true }
       wait: { description: "Seconds to wait after start", default: "60" }
+      entry: { description: "Container command (empty = /start.sh)", default: "" }
 jobs:
   debug:
     runs-on: ubuntu-latest
     steps:
       - run: |
           sudo apt-get install -y -qq imagemagick >/dev/null 2>&1
-          docker run -d --name dbg -e CACHY_LANG=pl_PL ghcr.io/${{ github.repository }}:latest
+          docker run -d --name dbg -e CACHY_LANG=pl_PL ghcr.io/${{ github.repository }}:latest ${{ inputs.entry }}
           sleep ${{ inputs.wait }}
           docker exec dbg bash -c "$CMD" 2>&1 | cut -c1-300
           docker exec dbg sh -c 'xwd -root -display :1 -silent' > s.xwd && convert s.xwd shot.png
