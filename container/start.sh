@@ -9,7 +9,7 @@ mkdir -p /run/dbus && dbus-daemon --system --fork
 /usr/lib/polkit-1/polkitd --no-debug >/tmp/polkit.log 2>&1 &
 
 Xvnc :1 -geometry ${SCREEN_W}x${SCREEN_H} -depth 24 -SecurityTypes None -localhost -AlwaysShared >/tmp/xvnc.log 2>&1 &
-websockify --web /opt/novnc 6080 localhost:5901 >/tmp/websockify.log 2>&1 &
+/opt/ws/bin/websockify --web /opt/novnc 6080 localhost:5901 >/tmp/websockify.log 2>&1 &
 
 # Per-session language for Plasma (formats + translations).
 H=/home/cachy

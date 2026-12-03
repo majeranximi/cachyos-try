@@ -8,8 +8,9 @@ RUN sed -i '/^NoExtract/d' /etc/pacman.conf \
       kde-gtk-config breeze-gtk xdg-desktop-portal-kde polkit-kde-agent \
       cachyos-kde-settings cachyos-packageinstaller firefox \
       noto-fonts noto-fonts-emoji \
-      tigervnc python-websockify xorg-xwayland xorg-xwd iproute2 sudo polkit dbus \
- && pacman -Scc --noconfirm
+      tigervnc python xorg-xwayland xorg-xwd iproute2 sudo polkit dbus \
+ && pacman -Scc --noconfirm \
+ && python -m venv /opt/ws && /opt/ws/bin/pip install --no-cache-dir websockify
 
 RUN for l in en_US pl_PL de_DE es_ES fr_FR it_IT pt_BR uk_UA; do \
       sed -i "s/^#$l.UTF-8/$l.UTF-8/" /etc/locale.gen; done \
