@@ -23,6 +23,9 @@ RUN useradd -m -G wheel -s /bin/bash cachy && passwd -d cachy \
  && mkdir -p /etc/polkit-1/rules.d \
  && echo 'polkit.addRule(function(){ return polkit.Result.YES; });' > /etc/polkit-1/rules.d/00-allow-all.rules
 
+# Containers lack CAP_SYS_NICE; the file capability would make exec fail with EPERM.
+RUN setcap -r /usr/bin/kwin_wayland
+
 # KWin's windowed (X11) backend opens 1024x768 by default; size it to the VNC screen.
 RUN mv /usr/bin/kwin_wayland_wrapper /usr/bin/kwin_wayland_wrapper.real \
  && printf '#!/bin/sh\nexec /usr/bin/kwin_wayland_wrapper.real "$@" --width "${SCREEN_W:-1600}" --height "${SCREEN_H:-900}"\n' > /usr/bin/kwin_wayland_wrapper \
