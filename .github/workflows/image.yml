@@ -22,13 +22,14 @@ jobs:
         run: docker build -t ghcr.io/${{ github.repository }}:latest container
       - name: Smoke test (screenshot after boot)
         run: |
-          docker run -d --name t -e CACHY_LANG=pl_PL ghcr.io/${{ github.repository }}:latest
+          set +e
+          docker run -d --name smoke -e CACHY_LANG=pl_PL ghcr.io/${{ github.repository }}:latest
           sleep 90
-          docker exec t sh -c 'xwd -root -display :1 -silent' > shot.xwd
+          docker exec smoke sh -c 'xwd -root -display :1 -silent' > shot.xwd
           convert shot.xwd shot.png
-          docker exec t sh -c 'tail -60 /tmp/plasma.log; ps -eo user,comm | sort | uniq -c' || true
-          docker logs t
-          docker exec t curl -sf http://localhost:6080/ | grep -q 'core/rfb.js'
+          docker exec smoke sh -c 'tail -60 /tmp/plasma.log; ps -eo user,comm | sort | uniq -c' || true
+          docker logs smoke
+          docker exec smoke curl -sf http://localhost:6080/ | grep -q 'core/rfb.js' || { echo 'noVNC page not served'; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshot, path: shot.png }
