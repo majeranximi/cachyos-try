@@ -1,0 +1,11 @@
+{
+  "name": "CachyOS KDE Plasma (Español)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": {} },
+  "hostRequirements": { "cpus": 4, "memory": "16gb" },
+  "containerEnv": { "CACHY_LANG": "es_ES" },
+  "postStartCommand": "bash ${containerWorkspaceFolder}/.devcontainer/run.sh",
+  "forwardPorts": [6080],
+  "portsAttributes": { "6080": { "label": "CachyOS desktop", "onAutoForward": "openBrowser" } },
+  "customizations": { "codespaces": { "openFiles": [".devcontainer/WELCOME.md"] } }
+}

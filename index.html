@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try CachyOS KDE Plasma in your browser</title>
+<style>
+  :root { color-scheme: dark; --accent: #00ccb4; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: radial-gradient(ellipse at top, #1d2a3a, #0b0f14 70%); color: #d8dee9; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 34rem; padding: 2rem; }
+  h1 { font-size: 2rem; margin: 0 0 .25rem; color: #fff; }
+  h1 span { color: var(--accent); }
+  p.lead { margin: 0 0 2rem; color: #9aa7b5; }
+  label { display: block; font-size: .85rem; color: #9aa7b5; margin-bottom: .35rem; }
+  .row { display: flex; gap: .75rem; flex-wrap: wrap; }
+  select, a.btn { font: inherit; border-radius: 8px; padding: .7rem 1rem; }
+  select { flex: 1; min-width: 12rem; background: #151b23; color: inherit; border: 1px solid #2d3743; }
+  a.btn { background: var(--accent); color: #062a26; font-weight: 600; text-decoration: none; }
+  a.btn:hover, a.btn:focus-visible { filter: brightness(1.1); outline: 2px solid #fff; outline-offset: 2px; }
+  ul { margin: 2rem 0 0; padding-left: 1.1rem; color: #9aa7b5; font-size: .92rem; }
+  li { margin: .35rem 0; }
+  code { background: #151b23; padding: .1rem .35rem; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Try <span>CachyOS</span> KDE Plasma</h1>
+  <p class="lead">A live CachyOS desktop in your browser. Nothing to install and no password needed.</p>
+
+  <label for="lang">Desktop language</label>
+  <div class="row">
+    <select id="lang">
+      <option value="" selected>English</option>
+      <option value="pl">Polski</option>
+      <option value="de">Deutsch</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="it">Italiano</option>
+      <option value="pt-br">Português (Brasil)</option>
+      <option value="uk">Українська</option>
+    </select>
+    <a class="btn" id="go" href="#">Launch desktop</a>
+  </div>
+
+  <ul>
+    <li>Runs in a free GitHub Codespace, so you need a GitHub account (the free plan includes about 30 hours a month of this 4-core machine).</li>
+    <li>The first start takes 2–4 minutes. The desktop then opens in a new tab, so allow pop-ups.</li>
+    <li>Install anything with <code>sudo pacman -S &lt;package&gt;</code> in Konsole. Everything is wiped about 2 minutes after you close the desktop tab.</li>
+    <li>This is a container, not a full VM: no own kernel, systemd, or GPU acceleration. It works for trying the desktop, apps and settings.</li>
+  </ul>
+</main>
+<script>
+  const repo = 'majeranximi/cachyos-try';
+  const sel = document.getElementById('lang'), go = document.getElementById('go');
+  function update() {
+    const path = sel.value ? `.devcontainer/${sel.value}/devcontainer.json` : '.devcontainer/devcontainer.json';
+    go.href = `https://codespaces.new/${repo}?quickstart=1&devcontainer_path=${encodeURIComponent(path)}`;
+  }
+  sel.addEventListener('change', update);
+  update();
+</script>
+</body>
+</html>
