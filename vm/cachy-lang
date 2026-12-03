@@ -1,0 +1,13 @@
+#!/bin/sh
+# Applies the language chosen on the launch page (passed by QEMU: -fw_cfg name=opt/cachy.lang,string=pl_PL).
+L=$(cat /sys/firmware/qemu_fw_cfg/by_name/opt/cachy.lang/raw 2>/dev/null)
+case "$L" in
+  pl_PL) K=pl ;; de_DE) K=de ;; es_ES) K=es ;; fr_FR) K=fr ;; it_IT) K=it ;; pt_BR) K=br ;; uk_UA) K=ua,us ;;
+  *) L=en_US K=us ;;
+esac
+echo "LANG=$L.UTF-8" > /etc/locale.conf
+C=/home/cachy/.config
+mkdir -p $C
+printf '[Formats]\nLANG=%s.UTF-8\n\n[Translations]\nLANGUAGE=%s\n' "$L" "${L%%_*}:en_US" > $C/plasma-localerc
+printf '[Layout]\nLayoutList=%s\nUse=true\n' "$K" > $C/kxkbrc
+chown -R cachy:cachy $C

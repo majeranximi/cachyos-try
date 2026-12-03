@@ -1,0 +1,11 @@
+[Unit]
+Description=Apply language chosen on the launch page
+After=systemd-modules-load.service
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/cachy-lang
+
+[Install]
+WantedBy=multi-user.target
