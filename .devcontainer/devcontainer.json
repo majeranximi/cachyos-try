@@ -4,7 +4,7 @@
   "runArgs": ["--privileged"],
   "hostRequirements": { "cpus": 4, "memory": "16gb" },
   "containerEnv": { "CACHY_LANG": "en_US" },
-  "postStartCommand": "setsid nohup /vm/run.sh > /tmp/vm.log 2>&1 &",
+  "overrideCommand": false,
   "forwardPorts": [6080],
   "portsAttributes": { "6080": { "label": "CachyOS desktop", "onAutoForward": "openBrowser" } },
   "customizations": { "codespaces": { "openFiles": [".devcontainer/WELCOME.md"] } }

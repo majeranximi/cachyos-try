@@ -6,3 +6,4 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
 COPY cachyos.qcow2 /vm/cachyos.qcow2
 COPY web /vm/web
 COPY run.sh /vm/run.sh
+CMD ["/vm/run.sh"]
