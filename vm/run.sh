@@ -1,5 +1,6 @@
 #!/bin/bash
 # Codespace runtime: keeps a fresh CachyOS VM reachable at :6080 (noVNC).
+# A tab counts as open while websockify holds a VNC session (dport 5900); HTTP keep-alives on 6080 linger.
 # -snapshot discards every disk write when QEMU exits; QEMU is restarted GRACE s after the last tab closes.
 GRACE=${GRACE:-120}
 chmod 666 /dev/kvm
@@ -16,7 +17,7 @@ while true; do
   Q=$! seen=0 idle=0
   while kill -0 $Q 2>/dev/null; do
     sleep 5
-    if [ -n "$(ss -Htn state established '( sport = :6080 )')" ]; then seen=1 idle=0
+    if [ -n "$(ss -Htn state established '( dport = :5900 )')" ]; then seen=1 idle=0
     elif [ $seen = 1 ]; then idle=$((idle + 5)); [ $idle -ge "$GRACE" ] && { echo "tab closed, resetting VM"; kill $Q; }
     fi
   done
