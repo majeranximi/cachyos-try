@@ -44,9 +44,9 @@
 
   <ul>
     <li>Runs in a free GitHub Codespace, so you need a GitHub account (the free plan includes about 30 hours a month of this 4-core machine).</li>
-    <li>The first start takes 2–4 minutes. The desktop then opens in a new tab, so allow pop-ups.</li>
-    <li>Install anything with <code>sudo pacman -S &lt;package&gt;</code> in Konsole. Everything is wiped about 2 minutes after you close the desktop tab.</li>
-    <li>This is a container, not a full VM: no own kernel, systemd, or GPU acceleration. It works for trying the desktop, apps and settings.</li>
+    <li>The first start takes 2–3 minutes. The desktop then opens in a new tab, so allow pop-ups. It logs in automatically, with no password.</li>
+    <li>Install anything with <code>sudo pacman -S &lt;package&gt;</code> or <code>paru</code> in Konsole. Everything is wiped about 2 minutes after you close the desktop tab, and the VM restarts clean.</li>
+    <li>This is a real CachyOS virtual machine with its own kernel and systemd, running on KVM. There is no GPU acceleration, so animations are slower than on real hardware.</li>
   </ul>
 </main>
 <script>

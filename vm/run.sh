@@ -18,7 +18,7 @@ while true; do
   while kill -0 $Q 2>/dev/null; do
     sleep 5
     if [ -n "$(ss -Htn state established '( dport = :5900 )')" ]; then seen=1 idle=0
-    elif [ $seen = 1 ]; then idle=$((idle + 5)); [ $idle -ge "$GRACE" ] && { echo "tab closed, resetting VM"; kill $Q; }
+    elif [ $seen = 1 ]; then idle=$((idle + 5)); [ $idle -ge "$GRACE" ] && { echo "tab closed, resetting VM"; kill $Q 2>/dev/null; }
     fi
   done
   wait $Q
