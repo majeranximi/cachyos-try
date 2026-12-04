@@ -16,7 +16,8 @@ pacstrap -C /etc/pacman.conf /mnt \
   networkmanager pipewire pipewire-pulse wireplumber mesa \
   firefox noto-fonts noto-fonts-emoji
 cp /etc/pacman.conf /mnt/etc/pacman.conf
-genfstab -U /mnt > /mnt/etc/fstab
+# Labels, not genfstab: it would record the build host's loop device and swapfile.
+printf 'LABEL=cachyos / ext4 rw,relatime 0 1\nLABEL=ESP /boot vfat rw,relatime,fmask=0077,dmask=0077 0 2\n' > /mnt/etc/fstab
 
 install -m755 /vm/cachy-lang /mnt/usr/local/bin/cachy-lang
 install -m644 /vm/cachy-lang.service /mnt/etc/systemd/system/cachy-lang.service
@@ -46,8 +47,7 @@ sed -i 's/^HOOKS=.*/HOOKS=(base udev modconf kms keyboard keymap block filesyste
 mkinitcpio -P
 
 bootctl --esp-path=/boot --no-variables install
-ROOT=$(findmnt -no UUID /)
 printf 'default cachyos.conf\ntimeout 0\n' > /boot/loader/loader.conf
-printf 'title CachyOS\nlinux /vmlinuz-linux-cachyos\ninitrd /initramfs-linux-cachyos.img\noptions root=UUID=%s rw quiet splash video=Virtual-1:1600x900\n' "$ROOT" > /boot/loader/entries/cachyos.conf
+printf 'title CachyOS\nlinux /vmlinuz-linux-cachyos\ninitrd /initramfs-linux-cachyos.img\noptions root=LABEL=cachyos rw quiet splash video=Virtual-1:1600x900\n' > /boot/loader/entries/cachyos.conf
 pacman -Scc --noconfirm
 EOF

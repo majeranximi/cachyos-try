@@ -27,7 +27,7 @@ jobs:
           truncate -s 24G disk.raw
           printf 'label: gpt\nsize=1G, type=uefi\ntype=linux\n' | sfdisk -q disk.raw
           LOOP=$(sudo losetup -Pf --show disk.raw)
-          sudo mkfs.vfat -F32 ${LOOP}p1 && sudo mkfs.ext4 -q -L cachyos ${LOOP}p2
+          sudo mkfs.vfat -F32 -n ESP ${LOOP}p1 && sudo mkfs.ext4 -q -L cachyos ${LOOP}p2
           sudo mount ${LOOP}p2 /mnt && sudo mkdir /mnt/boot && sudo mount ${LOOP}p1 /mnt/boot
           docker run --rm --privileged -v /mnt:/mnt -v /dev:/dev -v $PWD/vm:/vm cachyos/cachyos-v3:latest bash /vm/install.sh
           sudo umount -R /mnt && sudo losetup -d $LOOP
